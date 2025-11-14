@@ -64,11 +64,11 @@ monthly_occupancy_map <- ggplot() +
             aes(x = grid_lon, y = grid_lat,
                 fill = monthly_occupancy_frequency),
             width = 0.5, height = 0.5, alpha = 0.9) +
-  scale_fill_viridis_c(name = "Monthly\nOccupancy\nFrequency",
-                       option = "plasma", labels = scales::percent) +
+  scale_fill_viridis_c(name = "Value",
+                       option = "plasma") +
   coord_fixed(xlim = range(monthly_occupancy_freq_grid$mean_lon) + c(-2, 2),
               ylim = range(monthly_occupancy_freq_grid$mean_lat) + c(-2, 2)) +
-  labs(title = expression("Occupancy Frequency of"~italic("Peromyscus")~Genus), x = "Longitude", y = "Latitude") +
+  labs(title = expression("Occupancy Frequency Index of"~italic("Peromyscus")~Genus), x = "Longitude", y = "Latitude") +
   theme_classic(base_family = "serif", base_size = 20)
 
 ggsave(here("outputs", "figures", "occupancy_map.png"),
